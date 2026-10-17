@@ -236,3 +236,83 @@ $(function () {
         this.reset();
     });
 });
+
+
+// auto img 
+
+const images = [
+    "./img/pic_1.jpeg",
+    "./img/pic_2.jpeg",
+    "./img/pic_3.jpeg",
+    "./img/pic_4.jpeg"
+];
+
+const autoImage = document.getElementById("autoImage");
+let currentIndex = 0;
+
+setInterval(() => {
+    autoImage.classList.add("fade-out");
+
+    setTimeout(() => {
+        currentIndex = (currentIndex + 1) % images.length;
+
+        autoImage.src = images[currentIndex];
+
+        autoImage.onload = () => {
+            autoImage.classList.remove("fade-out");
+        };
+    },100);
+
+}, 2500);
+
+
+// form
+
+const contactForm = document.getElementById("contactForm");
+
+contactForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const subject = document.getElementById("subject").value.trim();
+    const message = document.getElementById("message").value.trim();
+    const status = document.querySelector(".form-status");
+
+    // Check required fields
+
+    if (!name || !email || !subject || !message) {
+        status.textContent = "Please fill in all fields.";
+        status.style.color = "#ef4444";
+        return;
+    }
+
+    // Validate email
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailPattern.test(email)) {
+        status.textContent = "Please enter a valid email address.";
+        status.style.color = "#ef4444";
+        return;
+    }
+
+    // Replace with your WhatsApp number:
+    // Country code + number, without + or spaces
+
+    const phoneNumber = "917656879861";
+
+    const whatsappMessage =
+        `Hello! I have a new inquiry from your portfolio.\n\n` +
+        `Name: ${name}\n` +
+        `Email: ${email}\n` +
+        `Subject: ${subject}\n` +
+        `Message: ${message}`;
+
+    const whatsappURL =
+        `https://wa.me/${phoneNumber}?text=${encodeURIComponent(whatsappMessage)}`;
+
+    status.textContent = "Opening WhatsApp...";
+    status.style.color = "#16a34a";
+
+    window.open(whatsappURL, "_blank");
+});

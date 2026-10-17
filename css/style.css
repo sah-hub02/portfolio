@@ -388,11 +388,25 @@ pre {
 
 /*  ----------------------------------- about -----------------------------------  */
 
+.about-image {
+    overflow: hidden;
+    border-radius: var(--radius);
+}
+
 .about-image img {
+    width: 100%;
     aspect-ratio: 4 / 5;
+    object-fit: cover;
     border-radius: var(--radius);
     box-shadow: var(--shadow);
-    object-fit: cover;
+
+    opacity: 1;
+    transition: opacity 0.8s ease-in-out;
+    will-change: opacity;
+}
+
+.about-image img.fade-out {
+    opacity: 0;
 }
 
 .about-list {
@@ -666,7 +680,7 @@ pre {
 }
 
 .form-row {
-    margin-bottom: 18px;
+    margin-bottom:10px;
 }
 
 .form-row label {
